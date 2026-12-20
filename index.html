@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Abastecimentos</title>
+<meta name="theme-color" content="#0e6b5c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Abastecimentos">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1ee;--card:#fff;--ink:#15211d;--mut:#5d6b65;--line:#d5dcd7;--acc:#0e6b5c;--onacc:#fff;--good:#1b7f45;--bad:#b83a22;--hl:#e3efe9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--card:#18231f;--ink:#e6efe9;--mut:#93a39b;--line:#2b3b35;--acc:#4cc2a8;--onacc:#07211b;--good:#5fd08b;--bad:#ff8a70;--hl:#1f3029;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--card:#18231f;--ink:#e6efe9;--mut:#93a39b;--line:#2b3b35;--acc:#4cc2a8;--onacc:#07211b;--good:#5fd08b;--bad:#ff8a70;--hl:#1f3029;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:600;padding:10px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--onacc)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--acc);color:var(--onacc);border-radius:16px;padding:20px 20px 18px;margin-bottom:10px}
+.hero small{display:block;opacity:.85;font-size:.9rem}
+.hero b{font-size:3.6rem;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.hero b i{font-size:1.1rem;font-style:normal;font-weight:600;margin-left:6px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.st small{display:block;color:var(--mut);font-size:.8rem}
+.st b{font-size:1.45rem;font-weight:750}
+.st span{display:block;color:var(--mut);font-size:.75rem}
+.good b{color:var(--good)}.bad b{color:var(--bad)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:1.05rem;margin:0 0 12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:.85rem;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.full{grid-column:1/-1}
+.prev{grid-column:1/-1;background:var(--hl);border-radius:10px;padding:10px 12px;font-size:.95rem;min-height:44px}
+.go{grid-column:1/-1;border:0;background:var(--acc);color:var(--onacc);font:inherit;font-weight:700;padding:13px;border-radius:11px;cursor:pointer}
+.msg{grid-column:1/-1;font-size:.9rem;min-height:1.2em}.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;white-space:nowrap}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:.8rem}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+tr.b td{background:color-mix(in srgb,var(--good) 14%,transparent)}tr.w td{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:1rem;padding:2px 6px}
+.x.arm{color:var(--bad);font-weight:700}
+.leg{color:var(--mut);font-size:.8rem;margin:8px 0 0}
+.sm{background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer}
+.alert{border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid}
+.warn{background:color-mix(in srgb,#e8a200 22%,var(--card));border-color:#e8a200}
+.bad2{background:color-mix(in srgb,var(--bad) 18%,var(--card));border-color:var(--bad)}
+@media (max-width:480px){.hero b{font-size:3rem}.st b{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="seg" id="veh" role="group" aria-label="Veículo"></div>
+<div class="seg" id="view" role="group" aria-label="Tela">
+<button data-v="add" aria-pressed="true">Abastecer</button><button data-v="hist" aria-pressed="false">Histórico</button></div>
+
+<p class="leg" id="sync" role="status" style="margin:0 0 10px;text-align:right">Só neste aparelho</p>
+<div id="add">
+<div id="alert" role="status"></div>
+<div class="hero"><small>Última média</small><b id="last">–</b><span id="lastd"></span></div>
+<div class="grid" id="stats"></div>
+<section class="card"><h2>Novo abastecimento</h2>
+<div class="f">
+<label class="full">Km inicial (do último registro)<input id="ki" disabled></label>
+<label>Km final<input id="kf" inputmode="numeric" placeholder="ex.: 32750"></label>
+<label class="full">Combustível<select id="tp"><option>Comum</option><option>Aditivada</option><option>Podium</option><option>Etanol</option></select></label>
+<label>Litros<input id="lt" inputmode="decimal" placeholder="ex.: 9,85"></label>
+<label>Valor pago (R$)<input id="pr" inputmode="decimal" placeholder="ex.: 64,20"></label>
+<button class="sm full" id="mixb" type="button">+ Misturar com outro combustível</button>
+<div id="mx" class="full" hidden><div class="f"><label class="full">2º combustível<select id="tp2"><option>Podium</option><option>Comum</option><option>Aditivada</option><option>Etanol</option></select></label><label>Litros<input id="lt2" inputmode="decimal" placeholder="ex.: 5"></label><label>Valor pago (R$)<input id="pr2" inputmode="decimal" placeholder="ex.: 40,00"></label></div></div>
+<label class="full">Data<input id="dt" type="date"></label>
+
+<div class="prev" id="prev">Preencha km final e litros para ver a média.</div>
+<div class="msg" id="msg" role="status"></div>
+<button class="go" id="save">Salvar abastecimento</button>
+</div></section>
+<section class="card" id="rev"></section>
+</div>
+
+<div id="hist" hidden>
+<section class="card"><h2 id="ht">Histórico</h2>
+<div class="tw"><table id="tb"></table></div>
+<p class="leg">Verde: melhor média. Vermelho: pior média. Toque duas vezes no ✕ para apagar um registro.</p></section>
+<section class="card" id="od"></section>
+<section class="card"><h2>Backup dos dados</h2>
+<p class="leg" style="margin-top:0">Os dados ficam salvos neste navegador. Copie o texto abaixo para guardar uma cópia ou cole uma cópia antiga e toque em Restaurar.</p>
+<textarea id="bk" rows="4" spellcheck="false"></textarea>
+<p style="display:flex;gap:8px;margin:10px 0 0"><button class="sm" id="mk">Gerar cópia</button><button class="sm" id="dl" hidden>Baixar arquivo</button><button class="sm" id="rs">Restaurar</button></p>
+<div class="msg" id="bm" style="margin-top:6px"></div></section>
+</div>
+</main>
+<script>
+const SEED={"moto":{"start":0,"r":[[240,8.42,47.57,"2023-09-23","Comum"],[515,8,45.2,"2023-09-29","Comum"],[780,8.321,46.51,"2023-10-05","Comum"],[1011,8.6,48.07,"2023-10-14","Aditivada"],[1351,11.21,62.66,"2023-10-23","Aditivada"],[1754,10.61,62.49,"2023-10-30","Aditivada"],[2052,10.281,56.44,"2023-11-07","Comum"],[2346,8.722,49.62,"2023-11-20","Comum"],[2682,11.002,63.7,"2023-11-26","Comum"],[3077,11.03,63.86,"2023-12-04","Comum"],[3459,11.16,61.27,"2023-12-12","Comum"],[3807,10.007,53.54,"2023-12-20","Comum"],[4183,12.371,65.44,"2024-01-01","Comum"],[4544,11.97,63.32,"2024-01-23","Comum"],[4945,11.84,62.63,"2024-01-31","Comum"],[5373,11.041,65.03,"2024-02-09","Comum"],[5771,11.011,65.95,"2024-02-19","Comum"],[6193,12.271,73.5,"2024-02-27","Aditivada"],[6621,13.524,81,"2024-03-07","Aditivada"],[7010,12.087,71.19,"2024-03-14","Aditivada"],[7424,11.92,47.56,"2024-03-21","Comum"],[7747,15.13,89.12,"2024-03-27","Etanol"],[8090,9.175,53.12,"2024-04-04","Comum"],[8444,10.55,58.97,"2024-04-11","Comum"],[8796,10.291,65.55,"2024-04-19","Comum"],[9088,9.24,56.09,"2024-04-24","Comum"],[9431,9.29,53.6,"2024-05-03","Comum"],[9756,9.99,55.64,"2024-05-10","Comum"],[10103,10.31,56.6,"2024-05-17","Comum"],[10395,9.641,56.59,"2024-06-06","Comum"],[10687,10.33,59.6,"2024-06-21","Comum"],[11041,9.31,53.72,"2024-06-27","Comum"],[11333,8.647,47.47,"2024-07-08","Comum"],[11658,10.442,62.54,"2024-07-16","Comum"],[12059,10.261,61.15,"2024-07-26","Comum"],[12333,10.061,59.76,"2024-08-02","Comum"],[12651,9.66,56.41,"2024-08-10","Comum"],[12944,9.46,54.3,"2024-08-15","Comum"],[13223,10.107,56.5,"2024-08-22","Comum"],[13524,10.201,57.02,"2024-08-28","Comum"],[13848,10.281,57.47,"2024-09-10","Comum"],[14178,10.491,58.43,"2024-09-19","Comum"],[14496,10.191,56.76,"2024-09-26","Comum"],[14805,9.891,64.19,"2024-10-30","Comum"],[15112,10.22,66.33,"2024-11-11","Comum"],[15471,10.86,70.48,"2024-11-22","Comum"],[15832,10.991,71.33,"2024-12-04","Comum"],[16210,9.401,61.01,"2024-12-13","Comum"],[16561,9.642,62.58,"2024-12-22","Comum"],[16875,10.32,66.77,"2025-01-13","Comum"],[17248,9.67,62.77,"2025-01-31","Comum"],[17550,8.661,58.63,"2025-03-28","Comum"],[17858,8.81,58.85,"2025-04-11","Comum"],[18180,8.342,56.64,"2025-04-25","Comum"],[18463,10.69,71.52,"2025-05-07","Comum"],[18808,10.1,67.47,"2025-05-19","Comum"],[19126,9.29,62.06,"2025-05-30","Comum"],[19417,10.22,67.25,"2025-06-10","Comum"],[19753,9.73,64.02,"2025-07-01","Comum"],[20088,9.3,61.19,"2025-07-10","Comum"],[20378,10.69,70.23,"2025-07-21","Comum"],[20768,10.9,71.55,"2025-08-06","Comum"],[21149,10.24,67.28,"2025-08-22","Comum"],[21519,10.45,68.66,"2025-09-15","Comum"],[21816,10.22,67.15,"2025-10-02","Comum"],[22162,8.79,57.75,"2025-10-13","Comum"],[22481,8.85,58.14,"2025-10-21","Comum"],[22798,11.16,72.32,"2025-11-03","Comum"],[23169,9.88,64.02,"2025-11-12","Comum"],[23507,12.11,78.48,"2025-11-25","Comum"],[23896,9.77,61.36,"2025-12-11","Comum"],[24163,7.95,51.52,"2026-01-09","Comum"],[24462,9.692,87.13,"2026-01-23","Podium"],[24849,9.56,63.86,"2026-02-06","Comum"],[25147,10.52,70.27,"2026-02-20","Comum"],[25452,9.48,63.33,"2026-03-02","Comum"],[25794,9.29,62.06,"2026-03-12","Comum"],[26119,9.83,67.63,"2026-03-20","Comum"],[26423,10.84,74.58,"2026-03-30","Comum"],[26784,9.79,67.36,"2026-04-08","Comum"],[27097,10.81,74.37,"2026-04-20","Comum"],[27424,9.02,62.06,"2026-04-29","Comum"],[27706,9.17,62.17,"2026-05-11","Comum"],[28007,9.62,65.22,"2026-05-20","Comum"],[28280,10.29,69.77,"2026-06-02","Comum"],[28609,9.28,62.92,"2026-06-13","Comum"],[28887,10.2,66.81,"2026-06-26","Comum"],[29261,9.89,61.81,"2026-07-13","Comum"],[29655,10.32,67.6,"2026-07-23","Comum"],[30009,9.86,64.58,"2026-08-03","Comum"],[30335,10.16,66.55,"2026-08-13","Comum"],[30648,10.5,68.14,"2026-08-27","Comum"],[30995,10.44,65.67,"2026-09-12","Comum"],[31309,9.86,62.02,"2026-09-24","Comum"],[31662,11.01,72.56,"2026-10-09","Comum"],[32036,10.79,70.03,"2026-10-26","Comum"],[32393,8.4,52.84,"2026-11-17","Comum"]]},"carro":{"start":null,"r":[[110303,43.73,278.56,"2025-01-20","Comum"],[110709,35.71,231.04,"2025-01-30","Comum"],[111009,27.05,177.99,"2025-03-07","Comum"],[111418,37.18,248.36,"2025-03-14","Comum"],[111817,33.7,228.82,"2025-03-24","Comum"],[112229,37.42,249.97,"2025-04-10","Comum"],[112611,31.98,213.63,"2025-05-01","Comum"],[113006,33.86,226.18,"2025-05-21","Comum"],[113330,29.17,194.86,"2025-06-07","Comum"],[113752,36.53,240.37,"2025-07-26","Comum"],[114138,34.26,225.09,"2025-08-04","Comum"],[114577,36.38,239.02,"2025-08-25","Comum"],[114967,31.79,208.86,"2025-09-09","Comum"],[115440,42.09,272.74,"2025-10-24","Comum"],[115777,26.47,171.53,"2025-11-22","Comum"],[116169,36.92,231.86,"2025-12-20","Comum"],[116492,28.3,183.38,"2026-01-04","Comum"],[116806,22.388,138.58,"2026-01-09","Comum"],[117041,19.5,126.36,"2026-01-09","Comum"],[117551,47.29,315.9,"2026-01-30","Comum"],[117836,26.45,176.95,"2026-03-08","Comum"],[118174,32.01,220.23,"2026-04-15","Aditivada"],[118566,34.83,235.8,"2026-05-31","Comum"],[118636,6.73,45.63,"2026-05-31","Aditivada"],[119136,43.39,279.87,"2026-07-04","Comum"],[119602,39.11,256.17,"2026-08-06","Comum"],[120125,42.93,278.62,"2026-08-29","Comum"],[120558,44.01,290.03,"2026-10-02","Comum"],[121033,42.69,272.79,"2026-11-07","Comum"],[121467,45.15,283.99,"2026-11-30","Comum"]]}};
+const KEY="abastecimentos-v1";
+let S,cur="moto",armed=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.moto||!S.carro){S=JSON.parse(JSON.stringify(SEED))}
+const D={moto:{every:3000,warn:500,last:30000},carro:{every:5000,warn:750,last:120000}};
+for(const k in D)if(!S[k].rev)S[k].rev={...D[k]};
+if(!Array.isArray(S.del))S.del=[];
+const $=id=>document.getElementById(id);
+const setSt=t=>{const e=$("sync");if(e)e.textContent=t};
+const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{localSave();sched()};
+const n=(v,d=2)=>v==null?"–":v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=v=>v==null?"–":"R$ "+n(v);
+const fd=s=>s.split("-").reverse().join("/");
+const num=s=>parseFloat(String(s).trim().replace(/\./g,"").replace(",","."));
+const num2=s=>parseFloat(String(s).trim().replace(",","."));
+function rows(v){const V=S[v];let prev=V.start;return V.r.map((r,i)=>{const ini=prev;prev=r[0];
+ if(ini==null)return{r,ini:null,run:null,kml:null,rkm:null,rl:r[2]/r[1]};
+ const run=r[0]-ini,ok=run>0&&r[1]>0;return{r,ini,run,kml:ok?run/r[1]:null,rkm:ok?r[2]/run:null,rl:r[1]>0?r[2]/r[1]:null}})}
+function stats(v){const R=rows(v),ok=R.filter(x=>x.kml!=null);if(!ok.length)return{R};
+ const last=ok[ok.length-1],best=ok.reduce((a,b)=>b.kml>a.kml?b:a),worst=ok.reduce((a,b)=>b.kml<a.kml?b:a);
+ return{R,ok,last,best,worst,avg:ok.reduce((s,x)=>s+x.kml,0)/ok.length,spent:R.reduce((s,x)=>s+x.r[2],0),km:ok.reduce((s,x)=>s+x.run,0),lit:ok.reduce((s,x)=>s+x.r[1],0)}}
+function draw(){
+ const T=stats(cur),V=S[cur];
+ $("veh").innerHTML=["moto","carro"].map(k=>`<button data-k="${k}" aria-pressed="${k==cur}">${k=="moto"?"Moto":"Carro"}</button>`).join("");
+ $("ht").textContent="Histórico · "+(cur=="moto"?"Moto":"Carro");rev();
+ if(T.ok){
+  $("last").innerHTML=n(T.last.kml)+"<i>km/l</i>";$("lastd").textContent="em "+fd(T.last.r[3])+" · "+n(T.last.run,0)+" km rodados";
+  $("stats").innerHTML=`<div class="st good"><small>Melhor média</small><b>${n(T.best.kml)}</b><span>${fd(T.best.r[3])}</span></div>
+  <div class="st bad"><small>Pior média</small><b>${n(T.worst.kml)}</b><span>${fd(T.worst.r[3])}</span></div>
+  <div class="st"><small>Média total</small><b>${n(T.avg)}</b><span>${T.ok.length} abastecimentos</span></div>
+  <div class="st"><small>Gasto total</small><b>${brl(T.spent)}</b><span>${n(T.km,0)} km</span></div>
+  <div class="st"><small>Custo por km</small><b>${brl(T.spent/T.R.length&&T.ok.reduce((s,x)=>s+x.r[2],0)/T.km)}</b><span>média geral</span></div>
+  <div class="st"><small>Preço do litro</small><b>${brl(T.ok[T.ok.length-1].rl)}</b><span>último</span></div>`;
+ }else{$("last").textContent="–";$("lastd").textContent="";$("stats").innerHTML=""}
+ const lk=V.r.length?V.r[V.r.length-1][0]:V.start;$("ki").value=lk==null?"":n(lk,0);
+ const bi=T.best&&T.R.indexOf(T.best),wi=T.worst&&T.R.indexOf(T.worst);
+ $("tb").innerHTML=`<tr><th>Data</th><th>Km final</th><th>Rodou</th><th>Litros</th><th>Total</th><th>Km/l</th><th>R$/km</th><th>R$/l</th><th class="l">Tipo</th><th></th></tr>`+
+ T.R.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<tr class="${i===bi?"b":i===wi?"w":""}"><td>${fd(x.r[3])}</td><td>${n(x.r[0],0)}</td><td>${x.run==null?"–":n(x.run,0)}</td><td>${n(x.r[1])}</td><td>${brl(x.r[2])}</td><td><b>${n(x.kml)}</b></td><td>${n(x.rkm)}</td><td>${n(x.rl)}</td><td class="l">${x.r[5]?x.r[5].map(f=>f[0]+" "+n(f[1])+" L").join(" + "):x.r[4]}</td><td><button class="x" data-i="${i}" aria-label="Apagar">✕</button></td></tr>`).join("");
+ prev()}
+function fuels(){const L=[[$("tp").value,num2($("lt").value),num2($("pr").value)]];if(!$("mx").hidden)L.push([$("tp2").value,num2($("lt2").value),num2($("pr2").value)]);return{L,l:L.reduce((s,x)=>s+x[1],0),p:L.reduce((s,x)=>s+x[2],0)}}
+function setMix(on){$("mx").hidden=!on;$("mixb").textContent=on?"Remover 2º combustível":"+ Misturar com outro combustível";prev()}
+function rev(){const V=S[cur],R=V.rev||(V.rev={...D[cur]}),odo=V.r.length?V.r[V.r.length-1][0]:(V.start||0),next=R.last+R.every,left=next-odo;
+ let a="";if(left<=0)a=`<div class="alert bad2"><b>Revisão atrasada</b> em ${n(-left,0)} km. Era aos ${n(next,0)} km.</div>`;else if(left<=R.warn)a=`<div class="alert warn"><b>Revisão chegando:</b> faltam ${n(left,0)} km (aos ${n(next,0)} km).</div>`;
+ $("alert").innerHTML=a;
+ $("rev").innerHTML=`<h2>Revisão ${cur=="moto"?"da moto":"do carro"}</h2><p style="margin:0 0 10px">A cada ${n(R.every,0)} km, com aviso ${n(R.warn,0)} km antes. Próxima aos <b>${n(next,0)} km</b>${left>0?` (faltam ${n(left,0)} km)`:""}.</p><div class="f"><label>Última revisão feita aos (km)<input id="rl" inputmode="numeric" value="${R.last}"></label><label>&nbsp;<button class="sm" id="rsave" style="width:100%;margin-top:4px">Salvar</button></label><button class="sm full" id="rnow">Fiz a revisão agora (${n(odo,0)} km)</button></div>`;
+ $("rsave").onclick=()=>{const v=num($("rl").value);if(v>=0){R.last=v;R.at=Date.now();save();draw()}};
+ $("rnow").onclick=()=>{R.last=odo;R.at=Date.now();save();draw()}}
+function prev(){const V=S[cur],ini=V.r.length?V.r[V.r.length-1][0]:V.start,kf=num($("kf").value),F=fuels(),l=F.l,p=F.p;
+ const e=$("prev");if(!(kf>0&&l>0)){e.textContent="Preencha km final e litros para ver a média.";return}
+ if(ini!=null&&kf<=ini){e.textContent="O km final precisa ser maior que "+n(ini,0)+".";return}
+ const run=ini==null?null:kf-ini;e.innerHTML=(run?`<b>${n(run/l)} km/l</b> · ${n(run,0)} km rodados`:"Primeiro registro: sem média")+(p>0?` · ${brl(p/l)}/l`+(run?` · ${brl(p/run)}/km`:""):"")}
+function msg(el,t,c){el.textContent=t;el.className="msg "+(c||"")}
+$("save").onclick=()=>{const V=S[cur],ini=V.r.length?V.r[V.r.length-1][0]:V.start,kf=num($("kf").value),F=fuels(),l=F.l,p=F.p,d=$("dt").value,m=$("msg");
+ if(!(kf>0))return msg(m,"Informe o km final.","err");
+ if(ini!=null&&kf<=ini)return msg(m,"O km final precisa ser maior que "+n(ini,0)+".","err");
+ if(!(l>0))return msg(m,"Informe os litros.","err");
+ if(!(p>0))return msg(m,"Informe o preço total.","err");
+ if(!d)return msg(m,"Informe a data.","err");
+ V.r.push([kf,+l.toFixed(3),+p.toFixed(2),d,F.L.map(x=>x[0]).join(" + ")].concat(F.L.length>1?[F.L]:[]));V.r.sort((a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:a[0]-b[0]);save();
+ ["kf","lt","pr","lt2","pr2"].forEach(i=>$(i).value="");setMix(false);draw();msg(m,"Abastecimento salvo.","ok");window.scrollTo({top:0,behavior:"smooth"})};
+["kf","lt","pr","lt2","pr2"].forEach(i=>$(i).addEventListener("input",()=>{prev();msg($("msg"),"")}));
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.k){cur=t.dataset.k;armed=null;draw()}
+ if(t.dataset.v){["add","hist"].forEach(v=>$(v).hidden=v!=t.dataset.v);document.querySelectorAll("#view button").forEach(b=>b.setAttribute("aria-pressed",b===t))}
+ if(t.classList.contains("x")){const i=+t.dataset.i;if(armed===cur+i){const rr=S[cur].r.splice(i,1)[0];S.del.push(sig(cur,rr));armed=null;save();draw()}else{armed=cur+i;document.querySelectorAll(".x").forEach(b=>b.classList.remove("arm"));t.classList.add("arm");t.textContent="Apagar?"}}});
+$("mk").onclick=()=>{$("bk").value=JSON.stringify(S);$("bk").select();msg($("bm"),"Cópia gerada. Copie o texto acima.","ok")};
+$("rs").onclick=()=>{try{const o=JSON.parse($("bk").value);if(!o.moto||!o.carro||!Array.isArray(o.moto.r)||!Array.isArray(o.carro.r))throw 0;S=o;if(!Array.isArray(S.del))S.del=[];for(const k in D)if(!S[k].rev)S[k].rev={...D[k]};save();draw();msg($("bm"),"Dados restaurados.","ok")}catch(e){msg($("bm"),"Texto inválido. Cole uma cópia gerada aqui.","err")}};
+$("mixb").onclick=()=>setMix($("mx").hidden);
+const AU="https://login.microsoftonline.com/consumers/oauth2/v2.0/",SC="Files.ReadWrite.AppFolder offline_access",
+G="https://graph.microsoft.com/v1.0/me/drive/special/approot:/abastecimentos.json:/content",CK="od-cfg",TK="od-tok",
+RU=location.origin+location.pathname.replace(/index\.html$/,"");
+const cfg=()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return{}}};
+const tk=()=>{try{return JSON.parse(localStorage.getItem(TK))}catch(e){return null}};
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const sig=(k,r)=>k+"|"+r.slice(0,4).join("|");
+const cmp=(a,b)=>a[3]<b[3]?-1:a[3]>b[3]?1:a[0]-b[0];
+function merge(a,b){const del=[...new Set([...(a.del||[]),...(b.del||[])])],o={};
+ for(const k of["moto","carro"]){const m=new Map();for(const r of[...a[k].r,...b[k].r]){const s=sig(k,r);if(!del.includes(s)&&!m.has(s))m.set(s,r)}
+  const x=a[k].rev,y=b[k].rev;o[k]={start:a[k].start,r:[...m.values()].sort(cmp),rev:!y||(x&&(x.at||0)>=(y.at||0))?x:y}}
+ o.del=del;return o}
+async function login(){const c=cfg();if(!c.id)return;const v=b64u(crypto.getRandomValues(new Uint8Array(48))),st=b64u(crypto.getRandomValues(new Uint8Array(12)));
+ localStorage.setItem("od-pk",JSON.stringify({v,st}));const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+ location.href=AU+"authorize?"+new URLSearchParams({client_id:c.id,response_type:"code",redirect_uri:RU,scope:SC,response_mode:"query",code_challenge:ch,code_challenge_method:"S256",state:st})}
+async function tokReq(p){const r=await fetch(AU+"token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:cfg().id,scope:SC,...p})}),j=await r.json();if(!r.ok)throw j;
+ localStorage.setItem(TK,JSON.stringify({at:j.access_token,rt:j.refresh_token||(tk()||{}).rt,exp:Date.now()+j.expires_in*1000}));return j.access_token}
+async function token(){const t=tk();if(!t)return null;if(t.exp>Date.now()+60000)return t.at;if(!t.rt)return null;try{return await tokReq({grant_type:"refresh_token",refresh_token:t.rt})}catch(e){localStorage.removeItem(TK);return null}}
+async function cb(){const q=new URLSearchParams(location.search);if(!q.get("code")&&!q.get("error"))return;history.replaceState(null,"",RU);
+ try{const pk=JSON.parse(localStorage.getItem("od-pk")||"{}");if(q.get("error"))throw new Error(q.get("error_description")||q.get("error"));if(q.get("state")!==pk.st)throw new Error("estado inválido");
+  await tokReq({grant_type:"authorization_code",code:q.get("code"),redirect_uri:RU,code_verifier:pk.v});localStorage.removeItem("od-pk")}catch(e){setSt("Falha ao conectar: "+(e.error_description||e.message||"erro"))}}
+let busy=false,again=false,t2;
+const sched=()=>{clearTimeout(t2);t2=setTimeout(sync,600)};
+async function sync(){if(busy){again=true;return}const t=await token();
+ if(!t){setSt(cfg().id?(tk()?"Reconecte ao OneDrive (Histórico)":"OneDrive não conectado (veja o Histórico)"):"Só neste aparelho. Configure o OneDrive na aba Histórico");return}
+ busy=true;try{setSt("Sincronizando…");const H={Authorization:"Bearer "+t},r=await fetch(G,{headers:H});let rem=null;
+  if(r.ok)rem=await r.json();else if(r.status!=404)throw r.status;
+  const m=rem&&rem.moto&&rem.carro?merge(S,rem):S,same=rem&&JSON.stringify(m)===JSON.stringify(rem);
+  if(JSON.stringify(m)!==JSON.stringify(S)){S=m;localSave();draw()}
+  if(!same){const w=await fetch(G,{method:"PUT",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify(S)});if(!w.ok)throw w.status}
+  setSt("Sincronizado com o OneDrive às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}
+ catch(e){setSt("Não foi possível sincronizar agora (sem internet?)")}
+ busy=false;if(again){again=false;sync()}}
+function ui(){const c=cfg(),e=$("od"),t=tk();
+ if(!c.id){e.innerHTML=`<h2>OneDrive</h2><p class="leg" style="margin-top:0">Cole o ID do aplicativo (Client ID) criado no Azure. O passo a passo está no arquivo LEIA-ME.</p><label>Client ID<input id="cid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off"></label><p class="leg">Endereço de redirecionamento a cadastrar no Azure:<br><b style="word-break:break-all">${RU}</b></p><button class="sm" id="cgo">Salvar</button>`;
+  $("cgo").onclick=()=>{const v=$("cid").value.trim();if(v){localStorage.setItem(CK,JSON.stringify({id:v}));ui();sync()}}}
+ else{e.innerHTML=`<h2>OneDrive</h2><p class="leg" style="margin-top:0">${t?"Conectado.":"Ainda não conectado."} Os dados ficam em OneDrive › Apps › (nome do seu app no Azure) › abastecimentos.json.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="sm" id="cc">${t?"Reconectar":"Conectar ao OneDrive"}</button><button class="sm" id="cs">Sincronizar agora</button><button class="sm" id="cx">Trocar Client ID</button></p>`;
+  $("cc").onclick=login;$("cs").onclick=sync;$("cx").onclick=()=>{localStorage.removeItem(CK);localStorage.removeItem(TK);ui();sync()}}}
+$("dl").hidden=false;$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="abastecimentos-backup.json";a.click()};
+addEventListener("online",sync);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+cb().then(()=>{ui();sync()});
+const t=new Date();$("dt").value=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+draw();
+</script>
+</body>
+</html>
